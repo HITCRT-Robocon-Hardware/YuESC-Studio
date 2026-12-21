@@ -1,13 +1,25 @@
 # YuESC Studio 桌面版
 
-Windows 64 位。完整解压后双击 `YuESC Studio.exe`，保留同目录下的 `_internal` 文件夹。连接硬件需要安装 [SEGGER J-Link 软件及驱动](https://www.segger.com/downloads/jlink/)。无需浏览器或 Python。更新时退出旧版，将新版完整解压到空目录，避免混用两个版本的依赖。程序不会自动更新电调固件。
+Windows 64 位。将 ZIP 完整解压到空目录，保留 `_internal`、`openocd` 和 `licenses` 文件夹，双击 `YuESC Studio.exe`。无线连接已内置 OpenOCD，有线连接需要安装 [SEGGER J-Link 软件及驱动](https://www.segger.com/downloads/jlink/)。无需浏览器或 Python。更新前退出旧版。程序不会自动更新电调固件。
+
+## Power Debugger 无线连接
+
+1. 电脑插入发射端，使用 WinUSB CMSIS-DAP 模式（303A:40FF，接口 2）。无需选择 COM 口。先在厂商工具中确认收发端配对、接收端独立供电和 3.3 V IO 设置，再退出厂商软件、Keil 调试和其他 RTT 会话。核对 SWDIO、SWCLK、GND 和供电方向，避免外部供电重叠。
+2. 断开电机主电、保留电调逻辑供电、确认轴停稳和 CAN 静默。顶部下拉框选「Power Debugger · 无线」，再点「连接电调」。默认仍为 J-Link。切换探针前请停机、核对 PWM 已关闭并断开连接。
+3. 1.0.5 起，默认使用程序旁的 `openocd/bin/openocd.exe`，无需另装 OpenOCD 或配置 PATH。若提示缺失，请检查解压是否完整及安全软件隔离记录。手动设置的 `YUESC_OPENOCD` 可用绝对路径优先指定其他版本。
+4. 无线连接使用 2 MHz SWD，经本机 19021 端口收发 RTT 通道 0，启动不复位、不发控制命令。无线模式禁用 MCU 复位。连接后首次 10 秒未收到有效帧或采样中断超过 2 秒将结束本次接收，需人工重连。可从「查看连接日志」检查错误。仅识别发射端不表示电调已在线。
+5. 无线链路尚未通过实板验收。先在断开主电的条件下观察采样、帧号、通信缺口、TIM1 超时和编码器错误计数，再试 250 / 500 / 1000 Hz 的设置和回读。未验证无线心跳和停机前不要带电驱动或标定。断开探针或电脑不能保证停机。
+
+### OpenOCD 许可与对应源码
+
+随包提供未经修改的 [xPack OpenOCD 0.12.0-7 Windows x64](https://github.com/xpack-dev-tools/openocd-xpack/releases/tag/v0.12.0-7)，作为独立进程运行。许可证与版权声明在 `openocd/distro-info/licenses`。可免费下载 [OpenOCD 源码](https://github.com/openocd-org/openocd/tree/e5888bda38f4952e2ae92f7dc5b25fc9a2d1c2b3)（GPL-2.0-or-later）、[xPack 构建脚本及版本清单](https://github.com/xpack-dev-tools/openocd-xpack/tree/v0.12.0-7/build-assets)、[libusb 1.0.29](https://github.com/libusb/libusb/releases/tag/v1.0.29)、[libftdi 1.5](https://www.intra2net.com/en/developer/libftdi/download/libftdi1-1.5.tar.bz2)、[HIDAPI 0.15.0](https://github.com/libusb/hidapi/releases/tag/hidapi-0.15.0) 和 [libiconv 1.18](https://ftp.gnu.org/gnu/libiconv/libiconv-1.18.tar.gz)。
 
 ## 连接与停止
 
 1. 先退出其他上位机，断开主电，保持逻辑供电，确认探针接电调及 CAN 静默。点右上角「连接电调」。连接时只接收数据，不自动切换模式、发心跳、复位或恢复上次给定。
 2. 顶部 ⓘ 显示控制器信息。「配置 → 设备概览」可核对预置、完整标定与角度补偿。「诊断」可查看当前故障、上次保护、制动及性能。缺少回读时显示 —。
 3. 右上角「停机 / 中止」请求固件关闭输出。CAN 模式下会请求禁止 PWM。必须核对停机回读和现场状态。通信中断时软件停机可能无效，应使用现场急停。断开连接不代表停机。
-4. 连接后，在任意页面点右上角「连接与复位」，再选「重连 RTT」或「复位 MCU」。打开面板不会复位。复位前须物理断开主电、保持逻辑电和 CAN 静默，母线回读低于 5 V。复位后将回到默认 CAN，软件延迟重连，需重新核对模式。
+4. 有线连接后，在任意页面点右上角「连接与复位」，再选「重连 RTT」或「复位 MCU」。打开面板不会复位。复位前须物理断开主电、保持逻辑电和 CAN 静默，母线回读低于 5 V。复位后将回到默认 CAN，软件延迟重连，需重新核对模式。
 
 ### 点击连接后没有数据
 
@@ -19,6 +31,12 @@ Windows 64 位。完整解压后双击 `YuESC Studio.exe`，保留同目录下�
 - **未收到有效 RTT 数据**　电脑已连到本机 J-Link 服务。核对探针接的是电调，并确认板上运行的是支持 YuESC RTT 的固件。
 
 如需反馈，请附波形区的错误文字和日志里的报错行，遮挡序列号和本机路径。
+
+## 信息窗口
+
+在左侧点「信息」或按 Ctrl+L。窗口可与调试页、标定页并排使用，关闭后仍在内存中保留本次软件会话最近 2,000 条记录。按报错、保护、标定、指令、连接或调试分类查看。复制选中文字或当前分类全文，导出 CSV 保存当前分类。重启软件前请导出需要保留的记录。
+
+支持 CLD1 的电调在标定期间和辨识失败后回传阶段详情。驱动耗时从机械驱动开始计算，转速和 Iq 为最近一个完整正向驱动块的均值，进入滑行后保留该值。整秒漂移是稳速采样首尾各 300 ms 的速度差相对首段均速的绝对百分比。短窗及其他判据独立执行。缺少完整窗口时显示 —。只有固件回报子原因时才细分故障 06。断线后保留历史记录，PWM 状态需重新核对。
 
 ## 电机标定
 
