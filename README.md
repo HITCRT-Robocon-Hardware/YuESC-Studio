@@ -4,7 +4,7 @@
 
 **[下载 Windows x64 便携版](https://github.com/HITCRT-Robocon-Hardware/YuESC-Studio/raw/refs/heads/main/downloads/YuESC-Studio-Windows-x64.zip)** · [使用说明](GUIDE.md) · [SHA-256 校验文件](downloads/YuESC-Studio-Windows-x64.zip.sha256)
 
-当前版本 **1.0.5**，压缩包约 52.6 MiB。已内置 xPack OpenOCD 0.12.0-7，[许可与对应源码](GUIDE.md#openocd-许可与对应源码)随使用说明提供。便携包不含电调固件，运行上位机不会自动烧录。
+当前版本 **1.0.6**，压缩包约 52.6 MiB。无线连接确认停机后请求 250 Hz 波形上报，采用分块读取，可查看近期缺帧率和上行吞吐。已内置 xPack OpenOCD 0.12.0-7，[许可与对应源码](GUIDE.md#openocd-许可与对应源码)随使用说明提供。便携包不含电调固件，运行上位机不会自动烧录。
 
 ## 快速开始
 
@@ -12,7 +12,7 @@
 2. 无线连接请按[配对与接线说明](GUIDE.md#power-debugger-无线连接)准备 Power Debugger，确认发射端接口 2 使用 WinUSB。无需另装 OpenOCD。有线连接需另装 [SEGGER J-Link 软件及驱动](https://www.segger.com/downloads/jlink/)。
 3. 初次连接时断开主电，保持逻辑供电和 CAN 静默，在顶部选择探针并点击「连接电调」。在设备概览核对型号、标定结果和实际限值。
 
-> 无线只读测试在 1000 Hz 下出现缺帧，尚未验证无线心跳和停机。请勿通过无线带电驱动或标定。标定和闭环使能可能驱动电机，先阅读[操作说明](GUIDE.md#电机标定)，做好固定、防护和现场急停准备。通信中断时请勿依赖软件停机。
+> 本机 250 Hz 无线静态采样三轮各约一分钟，稳定段未见缺帧。1000 Hz 下曾出现明显缺帧，尚未验证无线心跳和停机。请勿通过无线带电驱动或标定。标定和闭环使能可能驱动电机，先阅读[操作说明](GUIDE.md#电机标定)，做好固定、防护和现场急停准备。通信中断时请勿依赖软件停机。
 
 ## 点击连接后没有数据
 
