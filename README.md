@@ -4,7 +4,7 @@
 
 **[下载 Windows x64 便携版](https://github.com/HITCRT-Robocon-Hardware/YuESC-Studio/raw/refs/heads/main/downloads/YuESC-Studio-Windows-x64.zip)** · [使用说明](GUIDE.md) · [SHA-256 校验文件](downloads/YuESC-Studio-Windows-x64.zip.sha256)
 
-当前版本 **1.0.8**，压缩包约 52.6 MiB。无线停机确认后，支持 WB16 的固件默认使用 1000 Hz 压缩采样，旧版 v9 使用 250 Hz，有线保留原精度。支持双段机械 Iq 手输、单圈补偿结果显示及匹配新版固件的标准板母线过流设置（默认 60 A，范围 1–100 A）。已内置 xPack OpenOCD 0.12.0-7，[许可与对应源码](GUIDE.md#openocd-许可与对应源码)随使用说明提供。便携包不含电调固件，运行上位机不会自动烧录。
+当前版本 **1.0.9**，压缩包约 52.6 MiB。无线停机确认后，支持 WB16 的固件默认使用 1000 Hz 压缩采样，旧版 v9 使用 250 Hz，有线保留原精度。支持双段机械 Iq 手输（配套 IQL1 固件最低 1 A）、单圈补偿结果显示及匹配新版固件的标准板母线过流设置（默认 60 A，范围 1–100 A）。已内置 xPack OpenOCD 0.12.0-7，[许可与对应源码](GUIDE.md#openocd-许可与对应源码)随使用说明提供。便携包不含电调固件，运行上位机不会自动烧录。
 
 ## 快速开始
 
